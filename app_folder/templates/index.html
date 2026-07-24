@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback Form</title>
+    <link rel="stylesheet" href="../static/main.css">
+</head>
+<body background="../static/5028.png">
+    <img class="page-logo" src="../static/IHG.png">
+
+    {% if message %}
+    <p class="reminder"> {{message | safe}} </p>
+    {% endif %}
+
+    <div class="container"> 
+        <form action="/submit", method="POST">
+            <!-- text input for name -->
+            <div class="name-input">
+                <h3> Enter your name: </h3>
+                <input name="NAME" type="text"> 
+            </div>
+
+            <!-- Drop down menu -->
+            <div class="dropdown-input">
+                <h3> Select an area to comment on: </h3>
+                <select name="AREA">
+                    <option> Food Quality </option>
+                    <option> Staff Service </option>
+                    <option> Cleanliness </option>
+                    <option> Ambience </option>
+                    <option> Menu Variety </option>
+                    <option> Value for Money </option>
+                    <option> Wait Time </option>
+                    <option> Location </option>
+                </select>
+            </div>
+
+            <!-- Radio buttons group -->
+            <div class="radio-button-input">
+                <h3> Please provide your rating: </h3>
+                <input type="radio" name="rating" value="1"/> 1
+                <input type="radio" name="rating" value="2"/> 2
+                <input type="radio" name="rating" value="3"/> 3
+                <input type="radio" name="rating" value="4"/> 4
+                <input type="radio" name="rating" value="5"/> 5
+                <input type="radio" name="rating" value="6"/> 6
+                <input type="radio" name="rating" value="7"/> 7
+                <input type="radio" name="rating" value="8"/> 8
+                <input type="radio" name="rating" value="9"/> 9
+                <input type="radio" name="rating" value="10"/> 10
+            </div>
+
+            <!-- Comment Box -->
+            <div class="comment-input">
+                <h3> Tell us more about your dining experience: </h3>
+                <textarea name="COMMENT" cols="50" rows="5"> </textarea>
+            </div>
+
+            <!-- Submit button -->
+            <input type="submit" class="btn">
+
+        </form>
+    </div>
+
+</body>
+</html>
